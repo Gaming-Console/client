@@ -1,0 +1,142 @@
+﻿<Window x:Class="פרויקט.Window8"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="סיכום תור ושיעורי בית" Height="720" Width="550"
+        Background="#FFF2F5FA" FlowDirection="RightToLeft" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="SpecialActionButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="#FF2E3A59"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="4"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="12"/>
+                </Style>
+            </Style.Resources>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.9"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="BorderBrush" Value="#FFE0E6ED"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#FFF9FAFB"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="8"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="25" Margin="15">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" Opacity="0.1" ShadowDepth="2"/>
+        </Border.Effect>
+
+        <Grid Margin="25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="TxtTitle" Text="סיכום טיפול" FontSize="28" FontWeight="Bold" Foreground="#FF2E3A59"/>
+                    <Rectangle Height="4" Width="60" Fill="#FFFFC107" HorizontalAlignment="Right" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Image Grid.Column="1" Source="pack://application:,,,/Assets/mylogo.png" 
+                       Height="60" Stretch="Uniform" VerticalAlignment="Top"/>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+                <StackPanel>
+                    <Border Background="#F7F9FC" CornerRadius="12" Padding="15" Margin="0,0,0,20">
+                        <UniformGrid Columns="2">
+                            <StackPanel>
+                                <TextBlock Text="שם המטופל" FontSize="11" Foreground="#FF5A6B8A" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="TxtPatientName" FontSize="18" FontWeight="Bold" Foreground="#FF2E3A59" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="מועד התור" FontSize="11" Foreground="#FF5A6B8A" Margin="0,0,0,4"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="TxtDate" FontSize="15" Foreground="#FF2E3A59" Margin="0,0,10,0"/>
+                                    <TextBlock x:Name="TxtTime" FontSize="15" FontWeight="Bold" Foreground="#FF11999E"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </UniformGrid>
+                    </Border>
+
+                    <TextBlock x:Name="LblNotes" Text="הערות מהשיעור (פרוטוקול):" FontWeight="SemiBold" Foreground="#FF5A6B8A" Margin="5,0,0,8"/>
+                    <TextBox x:Name="TxtNotes" Height="100" TextWrapping="Wrap" AcceptsReturn="True" Padding="12"/>
+
+                    <Border Background="#FFFFFDE7" BorderBrush="#FFFFC107" BorderThickness="1.5" CornerRadius="15" Margin="0,25,0,15" Padding="20">
+                        <StackPanel>
+                            <DockPanel LastChildFill="True" Margin="0,0,0,10">
+                                <TextBlock Text="📝 שיעורי בית ומשימות" FontWeight="Bold" FontSize="16" Foreground="#FF856404"/>
+                            </DockPanel>
+
+                            <TextBox x:Name="TxtHomework" Height="85" TextWrapping="Wrap" AcceptsReturn="True" 
+                                     Padding="10" BorderThickness="0" Background="Transparent" VerticalScrollBarVisibility="Auto"/>
+
+                            <Separator Background="#FFEBDC8D" Margin="0,12,0,12"/>
+
+                            <Button x:Name="BtnUpload" Content="📁 הוסף קובץ תרגול (PDF/תמונה)" Click="BtnUpload_Click" 
+                                    Background="White" BorderBrush="#FFFFC107" Foreground="#FF856404" Height="38" Cursor="Hand">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <CheckBox x:Name="ChkCompleted" Content="סמן תור זה כבוצע בהצלחה ✅" 
+                              FontSize="16" FontWeight="Bold" Foreground="#FF28A745"
+                              Margin="0,10,0,20" VerticalContentAlignment="Center" Cursor="Hand"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <UniformGrid Grid.Row="2" Columns="2" Height="60">
+                <Button x:Name="BtnSave" Content="💾 שמור סיכום" Click="BtnSave_Click" Style="{StaticResource SpecialActionButtonStyle}">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FFFFD54F" Offset="0"/>
+                            <GradientStop Color="#FFFFB300" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="📤 ייצא" Click="BtnExport_Click" Style="{StaticResource SpecialActionButtonStyle}" Foreground="White">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF11999E" Offset="0"/>
+                                <GradientStop Color="#FF26C6DA" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                    <Button Grid.Column="1" Content="⬅️ חזור" Click="BtnBack_Click" Background="#FFE0E6ED" Foreground="#FF2E3A59" Style="{StaticResource SpecialActionButtonStyle}"/>
+                </Grid>
+            </UniformGrid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,154 @@
+﻿<Page x:Class="פרויקט.Window6"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="קביעת תורים" Height="650" Width="1100"
+      Background="#FFF2F5FA" 
+      Loaded="Page_Loaded"
+      FlowDirection="RightToLeft">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="20"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Row="1" Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="יומן קביעת תורים" FontSize="28" FontWeight="Bold" Foreground="#FF2E3A59"/>
+                <Rectangle Height="4" Width="60" Fill="#FFFFC107" HorizontalAlignment="Right" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <Image Grid.Column="2" Source="pack://application:,,,/Assets/mylogo.png" Height="75" Stretch="Uniform"/>
+        </Grid>
+
+        <Border Grid.Row="3" Grid.Column="1" Background="White" CornerRadius="20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20" Opacity="0.08" ShadowDepth="0"/>
+            </Border.Effect>
+
+            <Grid Margin="25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="350"/>
+                    <ColumnDefinition Width="40"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="20"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <UniformGrid Columns="3" Height="45">
+                        <Button Content="שבוע" Tag="Week" Background="#FFF7F9FC" Foreground="#FF2E3A59" FontWeight="SemiBold" Click="FilterTime_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                        <Button Content="חודש" Tag="Month" Background="#FFF7F9FC" Foreground="#FF2E3A59" FontWeight="SemiBold" Click="FilterTime_Click" Margin="5,0"/>
+                        <Button Content="הכל" Tag="All" Background="#FF11999E" Foreground="White" FontWeight="SemiBold" Click="FilterTime_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="10"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </UniformGrid>
+                    <Calendar Grid.Row="2" x:Name="Calendar" HorizontalAlignment="Stretch" SelectedDatesChanged="MainCalendar_SelectedDatesChanged"/>
+                </Grid>
+
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <TextBlock Text="חפש ובחר מטופל:" FontWeight="Bold" Foreground="#FF5A6B8A" Margin="0,0,0,10"/>
+                        <ComboBox x:Name="PatientsComboBox" Height="40" IsEditable="True" DisplayMemberPath="FullName" TextBoxBase.TextChanged="SearchTextBox_TextChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Text="בחר שעה פנויה:" FontWeight="Bold" Foreground="#FF5A6B8A" Margin="0,0,0,10"/>
+                        <UniformGrid x:Name="Time" Columns="4" Height="100">
+                            <Button Content="09:00" Click="TimeButton_Click" Margin="4" Background="#FFFEECEC" BorderThickness="0">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                            <Button Content="10:00" Click="TimeButton_Click" Margin="4" Background="#FFFEECEC" BorderThickness="0">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                            <Button Content="11:00" Click="TimeButton_Click" Margin="4" Background="#FFFEECEC" BorderThickness="0">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                            <Button Content="12:00" Click="TimeButton_Click" Margin="4" Background="#FFFEECEC" BorderThickness="0">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+
+                    <Grid Grid.Row="4" Margin="0,20,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="1" Content="שמור תור במערכת" Height="50" Width="200" Foreground="#FF2E3A59" FontWeight="Bold" Click="SaveAppointment_Click">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#FFFFD54F" Offset="0"/>
+                                    <GradientStop Color="#FFFFB300" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Button Grid.Column="3" Content="ביטול" Foreground="#FFD84C4C" Background="Transparent" BorderThickness="0" Click="BtnBack_Click"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
